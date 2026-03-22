@@ -1,0 +1,80 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "include": [
+    "../presets-configs/config-x86_64.json",
+    "../presets-builds/build-x86_64.json",
+    "../presets-tests/test-x86_64.json",
+    "../presets-packages/package-x86_64.json"
+  ],
+  "workflowPresets": [
+    {
+      "name": "x86_64-debug",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "config-x86_64-debug"
+        },
+        {
+          "type": "build",
+          "name": "build-x86_64-debug"
+        }
+      ]
+    },
+    {
+      "name": "x86_64-release",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "config-x86_64-release"
+        },
+        {
+          "type": "build",
+          "name": "build-x86_64-release"
+        },
+        {
+          "type": "package",
+          "name": "release-pkg-x86_64"
+        }
+      ]
+    },
+    {
+      "name": "x86_64-debug-test",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "config-x86_64-debug-tests"
+        },
+        {
+          "type": "build",
+          "name": "build-x86_64-debug-test"
+        },
+        {
+          "type": "test",
+          "name": "test-x86_64-debug"
+        }
+      ]
+    },
+    {
+      "name": "x86_64-release-test",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "config-x86_64-release-tests"
+        },
+        {
+          "type": "build",
+          "name": "build-x86_64-release-tests"
+        },
+        {
+          "type": "test",
+          "name": "test-x86_64-release"
+        }
+      ]
+    }
+  ]
+}

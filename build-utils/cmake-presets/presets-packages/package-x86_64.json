@@ -1,0 +1,23 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "include": [
+    "../presets-configs/config-x86_64.json",
+    "../presets-builds/build-x86_64.json",
+    "../presets-tests/test-x86_64.json"
+  ],
+  "packagePresets": [
+    {
+      "name": "release-pkg-x86_64",
+      "configurePreset": "config-x86_64-release",
+      "configurations": ["Release"],
+      "generators": ["TGZ", "ZIP"],
+      "packageName": "${presetName}",
+      "packageDirectory": "${sourceDir}/output/x86_64/"
+    }
+  ]
+}

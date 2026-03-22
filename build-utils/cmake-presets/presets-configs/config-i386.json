@@ -1,0 +1,59 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "include": [
+    "config-default.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "config-i386-default",
+      "hidden": true,
+      "description": "Default configuration inherited by other i386 configuration presets",
+      "toolchainFile": "/opt/sysroots/i386-linux-musl/toolchain.cmake"
+    },
+    {
+      "name": "config-i386-debug",
+      "description": "Configure project to build i386 with testing disabled",
+      "binaryDir": "${sourceDir}/build/build-i386/debug",
+      "installDir": "${sourceDir}/output/i386/debug",
+      "inherits": ["config-default", "config-i386-default"],
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "config-i386-release",
+      "description": "Configure project to build i386 with testing disabled",
+      "binaryDir": "${sourceDir}/build/build-i386/release",
+      "installDir": "${sourceDir}/output/i386/release",
+      "inherits": ["config-default", "config-i386-default"],
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "config-i386-debug-tests",
+      "description": "Configure project to build i386 with testing enabled",
+      "binaryDir": "${sourceDir}/build/build-i386/tests/debug",
+      "installDir": "${sourceDir}/output/i386/debug/tests",
+      "inherits": ["config-default-testing", "config-i386-default"],
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "config-i386-release-tests",
+      "description": "Configure project to build i386 with testing enabled",
+      "binaryDir": "${sourceDir}/build/build-i386/tests/release",
+      "installDir": "${sourceDir}/output/i386/release/debug",
+      "inherits": ["config-default-testing", "config-i386-default"],
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    }
+  ]
+}

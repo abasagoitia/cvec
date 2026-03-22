@@ -1,0 +1,59 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "include": [
+    "config-default.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "config-x86_64-default",
+      "hidden": true,
+      "description": "Default configuration inherited by other x86_64 configuration presets",
+      "toolchainFile": "/opt/sysroots/x86_64-linux-musl/toolchain.cmake"
+    },
+    {
+      "name": "config-x86_64-debug",
+      "description": "Configure project to build x86_64 with testing disabled",
+      "binaryDir": "${sourceDir}/build/build-x86_64/debug",
+      "installDir": "${sourceDir}/output/x86_64/debug",
+      "inherits": ["config-default", "config-x86_64-default"],
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "config-x86_64-release",
+      "description": "Configure project to build x86_64 with testing disabled",
+      "binaryDir": "${sourceDir}/build/build-x86_64/release",
+      "installDir": "${sourceDir}/output/x86_64/release",
+      "inherits": ["config-default", "config-x86_64-default"],
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "config-x86_64-debug-tests",
+      "description": "Configure project to build x86_64 with testing enabled",
+      "binaryDir": "${sourceDir}/build/build-x86_64/tests/debug",
+      "installDir": "${sourceDir}/output/x86_64/debug/tests",
+      "inherits": ["config-default-testing", "config-x86_64-default"],
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "config-x86_64-release-tests",
+      "description": "Configure project to build x86_64 with testing enabled",
+      "binaryDir": "${sourceDir}/build/build-x86_64/tests/release",
+      "installDir": "${sourceDir}/output/x86_64/release/debug",
+      "inherits": ["config-default-testing", "config-x86_64-default"],
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    }
+  ]
+}

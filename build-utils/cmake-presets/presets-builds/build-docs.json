@@ -1,0 +1,21 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "include": [
+    "build-default.json",
+    "../presets-configs/config-default.json"
+  ],
+  "buildPresets": [
+    {
+      "name": "build-docs",
+      "description": "Build documentation for the project",
+      "inherits": ["build-default"],
+      "configurePreset": "config-docs",
+      "configuration": "Debug"
+    }
+  ]
+}

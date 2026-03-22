@@ -1,0 +1,23 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "include": [
+    "../presets-configs/config-armv7.json",
+    "../presets-builds/build-armv7.json",
+    "../presets-tests/test-armv7.json"
+  ],
+  "packagePresets": [
+    {
+      "name": "release-pkg-armv7",
+      "configurePreset": "config-armv7-release",
+      "configurations": ["Release"],
+      "generators": ["TGZ", "ZIP"],
+      "packageName": "${presetName}",
+      "packageDirectory": "${sourceDir}/output/armv7/"
+    }
+  ]
+}

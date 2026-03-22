@@ -1,0 +1,28 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "include": [
+    "test-default.json",
+    "../presets-configs/config-armv7.json"
+  ],
+  "testPresets": [
+    {
+      "name": "test-armv7-debug",
+      "description": "Test preset to run test on armv7 when project is built for debug",
+      "configurePreset": "config-armv7-debug-tests",
+      "configuration": "Debug",
+      "inherits": ["test-default"]
+    },
+    {
+      "name": "test-armv7-release",
+      "description": "Test preset to run test on armv7 when project is built for release",
+      "configurePreset": "config-armv7-release-tests",
+      "configuration": "Release",
+      "inherits": ["test-default"]
+    }
+  ]
+}

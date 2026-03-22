@@ -1,0 +1,23 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "include": [
+    "../presets-configs/config-i386.json",
+    "../presets-builds/build-i386.json",
+    "../presets-tests/test-i386.json"
+  ],
+  "packagePresets": [
+    {
+      "name": "release-pkg-i386",
+      "configurePreset": "config-i386-release",
+      "configurations": ["Release"],
+      "generators": ["TGZ", "ZIP"],
+      "packageName": "${presetName}",
+      "packageDirectory": "${sourceDir}/output/i386/"
+    }
+  ]
+}

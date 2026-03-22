@@ -1,0 +1,23 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "include": [
+    "../presets-configs/config-aarch64.json",
+    "../presets-builds/build-aarch64.json",
+    "../presets-tests/test-aarch64.json"
+  ],
+  "packagePresets": [
+    {
+      "name": "release-pkg-aarch64",
+      "configurePreset": "config-aarch64-release",
+      "configurations": ["Release"],
+      "generators": ["TGZ", "ZIP"],
+      "packageName": "${presetName}",
+      "packageDirectory": "${sourceDir}/output/aarch64/"
+    }
+  ]
+}

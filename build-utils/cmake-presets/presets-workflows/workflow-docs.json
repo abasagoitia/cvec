@@ -1,0 +1,27 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "include": [
+    "../presets-configs/config-default.json",
+    "../presets-builds/build-docs.json"
+  ],
+  "workflowPresets": [
+    {
+      "name": "gen-docs",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "config-docs"
+        },
+        {
+          "type": "build",
+          "name": "build-docs"
+        }
+      ]
+    }
+  ]
+}

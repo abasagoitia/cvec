@@ -1,0 +1,80 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "include": [
+    "../presets-configs/config-i386.json",
+    "../presets-builds/build-i386.json",
+    "../presets-tests/test-i386.json",
+    "../presets-packages/package-i386.json"
+  ],
+  "workflowPresets": [
+    {
+      "name": "i386-debug",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "config-i386-debug"
+        },
+        {
+          "type": "build",
+          "name": "build-i386-debug"
+        }
+      ]
+    },
+    {
+      "name": "i386-release",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "config-i386-release"
+        },
+        {
+          "type": "build",
+          "name": "build-i386-release"
+        },
+        {
+          "type": "package",
+          "name": "release-pkg-i386"
+        }
+      ]
+    },
+    {
+      "name": "i386-debug-test",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "config-i386-debug-tests"
+        },
+        {
+          "type": "build",
+          "name": "build-i386-debug-test"
+        },
+        {
+          "type": "test",
+          "name": "test-i386-debug"
+        }
+      ]
+    },
+    {
+      "name": "i386-release-test",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "config-i386-release-tests"
+        },
+        {
+          "type": "build",
+          "name": "build-i386-release-tests"
+        },
+        {
+          "type": "test",
+          "name": "test-i386-release"
+        }
+      ]
+    }
+  ]
+}

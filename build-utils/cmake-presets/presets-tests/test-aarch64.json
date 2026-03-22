@@ -1,0 +1,28 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "include": [
+    "test-default.json",
+    "../presets-configs/config-aarch64.json"
+  ],
+  "testPresets": [
+    {
+      "name": "test-aarch64-debug",
+      "description": "Test preset to run test on aarch64 when project is built for debug",
+      "configurePreset": "config-aarch64-debug-tests",
+      "configuration": "Debug",
+      "inherits": ["test-default"]
+    },
+    {
+      "name": "test-aarch64-release",
+      "description": "Test preset to run test on aarch64 when project is built for release",
+      "configurePreset": "config-aarch64-release-tests",
+      "configuration": "Release",
+      "inherits": ["test-default"]
+    }
+  ]
+}

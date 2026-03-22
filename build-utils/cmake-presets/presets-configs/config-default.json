@@ -1,0 +1,38 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "config-default",
+      "hidden": true,
+      "description": "Default configuration inherited by other configure-presets",
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "config-default-testing",
+      "hidden": true,
+      "description": "Default configuration that enables testing inherited by presets using unittests",
+      "inherits": ["config-default"],
+      "cacheVariables": {
+        "ENABLE_CVEC_TESTS": "ON"
+      }
+    },
+    {
+      "name": "config-docs",
+      "description": "Configuration for adding docs",
+      "inherits": "config-default",
+      "binaryDir": "build/build-docs/",
+      "cacheVariables": {
+        "ENABLE_CVEC_DOCS": "ON",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    }
+  ]
+}

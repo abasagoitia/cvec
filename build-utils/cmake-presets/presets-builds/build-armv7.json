@@ -1,0 +1,43 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "include": [
+    "build-default.json",
+    "../presets-configs/config-armv7.json"
+  ],
+  "buildPresets": [
+    {
+      "name": "build-armv7-debug",
+      "description": "Build project for armv7 in debug mode",
+      "inherits": ["build-default"],
+      "configurePreset": "config-armv7-debug",
+      "configuration": "Debug"
+    },
+    {
+      "name": "build-armv7-debug-test",
+      "description": "Build project for armv7 in debug mode with tests",
+      "inherits": ["build-default"],
+      "configurePreset": "config-armv7-debug-tests",
+      "configuration": "Debug"
+    },
+    {
+      "name": "build-armv7-release",
+      "description": "Build project for armv7 in release mode",
+      "inherits": ["build-default"],
+      "configurePreset": "config-armv7-release",
+      "configuration": "Release",
+      "cleanFirst": true
+    },
+    {
+      "name": "build-armv7-release-tests",
+      "description": "Build project for armv7 in release mode with tests",
+      "inherits": ["build-default"],
+      "configurePreset": "config-armv7-release-tests",
+      "configuration": "Release"
+    }
+  ]
+}

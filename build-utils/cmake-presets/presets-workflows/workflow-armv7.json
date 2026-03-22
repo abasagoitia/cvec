@@ -1,0 +1,80 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "include": [
+    "../presets-configs/config-armv7.json",
+    "../presets-builds/build-armv7.json",
+    "../presets-tests/test-armv7.json",
+    "../presets-packages/package-armv7.json"
+  ],
+  "workflowPresets": [
+    {
+      "name": "armv7-debug",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "config-armv7-debug"
+        },
+        {
+          "type": "build",
+          "name": "build-armv7-debug"
+        }
+      ]
+    },
+    {
+      "name": "armv7-release",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "config-armv7-release"
+        },
+        {
+          "type": "build",
+          "name": "build-armv7-release"
+        },
+        {
+          "type": "package",
+          "name": "release-pkg-armv7"
+        }
+      ]
+    },
+    {
+      "name": "armv7-debug-test",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "config-armv7-debug-tests"
+        },
+        {
+          "type": "build",
+          "name": "build-armv7-debug-test"
+        },
+        {
+          "type": "test",
+          "name": "test-armv7-debug"
+        }
+      ]
+    },
+    {
+      "name": "armv7-release-test",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "config-armv7-release-tests"
+        },
+        {
+          "type": "build",
+          "name": "build-armv7-release-tests"
+        },
+        {
+          "type": "test",
+          "name": "test-armv7-release"
+        }
+      ]
+    }
+  ]
+}

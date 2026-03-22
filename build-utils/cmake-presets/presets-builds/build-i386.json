@@ -1,0 +1,43 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "include": [
+    "build-default.json",
+    "../presets-configs/config-i386.json"
+  ],
+  "buildPresets": [
+    {
+      "name": "build-i386-debug",
+      "description": "Build project for i386 in debug mode",
+      "inherits": ["build-default"],
+      "configurePreset": "config-i386-debug",
+      "configuration": "Debug"
+    },
+    {
+      "name": "build-i386-debug-test",
+      "description": "Build project for i386 in debug mode with tests",
+      "inherits": ["build-default"],
+      "configurePreset": "config-i386-debug-tests",
+      "configuration": "Debug"
+    },
+    {
+      "name": "build-i386-release",
+      "description": "Build project for i386 in release mode",
+      "inherits": ["build-default"],
+      "configurePreset": "config-i386-release",
+      "configuration": "Release",
+      "cleanFirst": true
+    },
+    {
+      "name": "build-i386-release-tests",
+      "description": "Build project for i386 in release mode with tests",
+      "inherits": ["build-default"],
+      "configurePreset": "config-i386-release-tests",
+      "configuration": "Release"
+    }
+  ]
+}

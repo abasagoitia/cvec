@@ -1,0 +1,80 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "include": [
+    "../presets-configs/config-aarch64.json",
+    "../presets-builds/build-aarch64.json",
+    "../presets-tests/test-aarch64.json",
+    "../presets-packages/package-aarch64.json"
+  ],
+  "workflowPresets": [
+    {
+      "name": "aarch64-debug",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "config-aarch64-debug"
+        },
+        {
+          "type": "build",
+          "name": "build-aarch64-debug"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-release",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "config-aarch64-release"
+        },
+        {
+          "type": "build",
+          "name": "build-aarch64-release"
+        },
+        {
+          "type": "package",
+          "name": "release-pkg-aarch64"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-debug-test",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "config-aarch64-debug-tests"
+        },
+        {
+          "type": "build",
+          "name": "build-aarch64-debug-test"
+        },
+        {
+          "type": "test",
+          "name": "test-aarch64-debug"
+        }
+      ]
+    },
+    {
+      "name": "aarch64-release-test",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "config-aarch64-release-tests"
+        },
+        {
+          "type": "build",
+          "name": "build-aarch64-release-tests"
+        },
+        {
+          "type": "test",
+          "name": "test-aarch64-release"
+        }
+      ]
+    }
+  ]
+}

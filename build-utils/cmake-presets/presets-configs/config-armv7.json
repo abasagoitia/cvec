@@ -1,0 +1,59 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "include": [
+    "config-default.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "config-armv7-default",
+      "hidden": true,
+      "description": "Default configuration inherited by other armv7 configuration presets",
+      "toolchainFile": "/opt/sysroots/armv7-linux-musl/toolchain.cmake"
+    },
+    {
+      "name": "config-armv7-debug",
+      "description": "Configure project to build armv7 with testing disabled",
+      "binaryDir": "${sourceDir}/build/build-armv7/debug",
+      "installDir": "${sourceDir}/output/armv7/debug",
+      "inherits": ["config-default", "config-armv7-default"],
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "config-armv7-release",
+      "description": "Configure project to build armv7 with testing disabled",
+      "binaryDir": "${sourceDir}/build/build-armv7/release",
+      "installDir": "${sourceDir}/output/armv7/release",
+      "inherits": ["config-default", "config-armv7-default"],
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "config-armv7-debug-tests",
+      "description": "Configure project to build armv7 with testing enabled",
+      "binaryDir": "${sourceDir}/build/build-armv7/tests/debug",
+      "installDir": "${sourceDir}/output/armv7/debug/tests",
+      "inherits": ["config-default-testing", "config-armv7-default"],
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "config-armv7-release-tests",
+      "description": "Configure project to build armv7 with testing enabled",
+      "binaryDir": "${sourceDir}/build/build-armv7/tests/release",
+      "installDir": "${sourceDir}/output/armv7/release/debug",
+      "inherits": ["config-default-testing", "config-armv7-default"],
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    }
+  ]
+}
